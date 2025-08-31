@@ -1,2 +1,2 @@
 # FadeBook
- Cloned Facebook Landingpage creted with HTML, CSS and JavaScript
+ Cloned Facebook Landing page created with HTML, CSS and JavaScript

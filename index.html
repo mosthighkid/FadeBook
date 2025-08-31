@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fadebook - Connect with friends and the world around you</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="main-container">
+        <div class="content-wrapper">
+            <!-- Left Panel - Branding -->
+            <section class="brand-panel">
+                <h1 class="brand-logo">Fadebook</h1>
+                <p class="brand-tagline">Connect with friends and the world around you on Fadebook.</p>
+            </section>
+
+            <!-- Right Panel - Login Form -->
+            <section class="auth-panel">
+                <div class="auth-card">
+                    <form class="login-form" id="loginForm" novalidate>
+                        <div class="form-group">
+                            <label for="email" class="sr-only">Email or phone number</label>
+                            <input 
+                                type="text" 
+                                id="email" 
+                                name="email" 
+                                placeholder="Email or phone number"
+                                class="form-input"
+                                required
+                                aria-describedby="email-error"
+                            >
+                            <div id="email-error" class="error-message" role="alert"></div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="password" class="sr-only">Password</label>
+                            <div class="password-input-wrapper">
+                                <input 
+                                    type="password" 
+                                    id="password" 
+                                    name="password" 
+                                    placeholder="Password"
+                                    class="form-input"
+                                    required
+                                    aria-describedby="password-error"
+                                >
+                                <button type="button" class="password-toggle" id="passwordToggle" aria-label="Show password">
+                                    <span class="password-toggle-text">Show</span>
+                                </button>
+                            </div>
+                            <div id="password-error" class="error-message" role="alert"></div>
+                        </div>
+
+                        <button type="submit" class="btn btn--primary btn--full-width">Log in</button>
+                        
+                        <a href="#" class="forgotten-password">Forgotten password?</a>
+                        
+                        <div class="divider">
+                            <span class="divider-text">or</span>
+                        </div>
+                        
+                        <button type="button" class="btn btn--success btn--create-account">Create New Account</button>
+                    </form>
+                    
+                    <p class="demo-notice">
+                        <strong>Demo only</strong> — Do not enter real passwords
+                    </p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Toast Message -->
+    <div id="toast" class="toast" role="alert" aria-live="polite"></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <ul class="language-links">
+                <li><a href="#" lang="en">English (US)</a></li>
+                <li><a href="#" lang="es">Español</a></li>
+                <li><a href="#" lang="fr">Français (France)</a></li>
+                <li><a href="#" lang="de">Deutsch</a></li>
+                <li><a href="#" lang="it">Italiano</a></li>
+                <li><a href="#" lang="pt">Português (Brasil)</a></li>
+                <li><a href="#" lang="ar">العربية</a></li>
+                <li><a href="#" lang="hi">हिन्दी</a></li>
+                <li><a href="#" lang="zh">中文(简体)</a></li>
+                <li><a href="#" lang="ja">日本語</a></li>
+            </ul>
+            
+            <div class="footer-divider"></div>
+            
+            <ul class="footer-links">
+                <li><a href="#">About</a></li>
+                <li><a href="#">Help</a></li>
+                <li><a href="#">More</a></li>
+                <li><a href="#">Privacy</a></li>
+                <li><a href="#">Terms</a></li>
+                <li><a href="#">Advertising</a></li>
+                <li><a href="#">Ad Choices</a></li>
+                <li><a href="#">Cookies</a></li>
+                <li><a href="#">Careers</a></li>
+            </ul>
+            
+            <p class="footer-copyright">Bluebook © 2024</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

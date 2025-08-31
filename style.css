@@ -1,0 +1,473 @@
+/* CSS Custom Properties */
+:root {
+  /* Light mode colors */
+  --bg: #f0f2f5;
+  --text: #1c1e21;
+  --text-muted: #65676b;
+  --text-light: #8a8d91;
+  --primary: #1877f2;
+  --primary-hover: #166fe5;
+  --card: #ffffff;
+  --success: #42b72a;
+  --success-hover: #36a420;
+  --border: #dadde1;
+  --border-focus: #1877f2;
+  --error: #f02849;
+  --shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.12);
+}
+
+/* Dark mode colors */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #18191a;
+    --text: #e4e6ea;
+    --text-muted: #b0b3b8;
+    --text-light: #8a8d91;
+    --primary: #1877f2;
+    --primary-hover: #166fe5;
+    --card: #242526;
+    --success: #42b72a;
+    --success-hover: #36a420;
+    --border: #3e4042;
+    --border-focus: #1877f2;
+    --error: #f02849;
+    --shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.4);
+  }
+}
+
+/* Reset and base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.34;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Screen reader only */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Main container */
+.main-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  min-height: calc(100vh - 200px);
+}
+
+.content-wrapper {
+  width: 100%;
+  max-width: 980px;
+  display: grid;
+  gap: 32px;
+  align-items: center;
+}
+
+/* Brand panel */
+.brand-panel {
+  text-align: left;
+}
+
+.brand-logo {
+  font-size: 3.5rem;
+  font-weight: bold;
+  color: var(--primary);
+  margin-bottom: 16px;
+  line-height: 1.2;
+}
+
+.brand-tagline {
+  font-size: 1.75rem;
+  color: var(--text);
+  line-height: 1.28;
+  max-width: 500px;
+}
+
+/* Auth panel */
+.auth-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.auth-card {
+  background: var(--card);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  padding: 24px;
+  width: 100%;
+  max-width: 396px;
+  transition: box-shadow 0.2s ease;
+}
+
+.auth-card:hover {
+  box-shadow: var(--shadow-hover);
+}
+
+/* Form styles */
+.login-form {
+  width: 100%;
+}
+
+.form-group {
+  margin-bottom: 12px;
+}
+
+.form-input {
+  width: 100%;
+  height: 48px;
+  padding: 11px 16px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 16px;
+  background: var(--card);
+  color: var(--text);
+  transition: border-color 0.2s ease;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 2px rgba(24, 119, 242, 0.2);
+}
+
+.form-input::placeholder {
+  color: var(--text-muted);
+}
+
+.form-input[aria-invalid="true"] {
+  border-color: var(--error);
+}
+
+/* Password input wrapper */
+.password-input-wrapper {
+  position: relative;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 14px;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+}
+
+.password-toggle:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.password-toggle:focus {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+/* Error messages */
+.error-message {
+  color: var(--error);
+  font-size: 14px;
+  margin-top: 4px;
+  min-height: 20px;
+  display: block;
+}
+
+/* Buttons */
+.btn {
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 12px 24px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.btn:focus {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn--primary {
+  background-color: var(--primary);
+  color: white;
+}
+
+.btn--primary:hover {
+  background-color: var(--primary-hover);
+}
+
+.btn--success {
+  background-color: var(--success);
+  color: white;
+}
+
+.btn--success:hover {
+  background-color: var(--success-hover);
+}
+
+.btn--full-width {
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.btn--create-account {
+  font-size: 17px;
+  padding: 12px 32px;
+}
+
+/* Links */
+a {
+  color: var(--primary);
+  text-decoration: none;
+  transition: text-decoration 0.2s ease;
+}
+
+a:hover,
+a:focus {
+  text-decoration: underline;
+}
+
+.forgotten-password {
+  display: block;
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+/* Divider */
+.divider {
+  position: relative;
+  margin: 20px 0;
+  text-align: center;
+}
+
+.divider::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--border);
+}
+
+.divider-text {
+  background: var(--card);
+  padding: 0 20px;
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 600;
+  position: relative;
+  z-index: 1;
+}
+
+/* Demo notice */
+.demo-notice {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--card);
+  color: var(--text);
+  padding: 12px 24px;
+  border-radius: 6px;
+  box-shadow: var(--shadow-hover);
+  border: 1px solid var(--border);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
+  z-index: 1000;
+  max-width: 90vw;
+}
+
+.toast.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Footer */
+.footer {
+  background: var(--card);
+  border-top: 1px solid var(--border);
+  padding: 20px;
+  margin-top: auto;
+}
+
+.footer-content {
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.language-links,
+.footer-links {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 8px;
+}
+
+.language-links a,
+.footer-links a {
+  font-size: 12px;
+  color: var(--text-light);
+}
+
+.footer-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 8px 0;
+}
+
+.footer-copyright {
+  font-size: 11px;
+  color: var(--text-light);
+  margin-top: 8px;
+}
+
+/* Responsive design */
+@media (max-width: 979px) {
+  .content-wrapper {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    text-align: center;
+  }
+  
+  .brand-panel {
+    text-align: center;
+  }
+  
+  .brand-logo {
+    font-size: 3rem;
+  }
+  
+  .brand-tagline {
+    font-size: 1.5rem;
+    margin: 0 auto;
+  }
+  
+  .auth-card {
+    max-width: 100%;
+    margin: 0 auto;
+  }
+}
+
+@media (min-width: 980px) {
+  .content-wrapper {
+    grid-template-columns: 1fr 396px;
+    gap: 32px;
+  }
+}
+
+@media (max-width: 479px) {
+  .main-container {
+    padding: 20px 16px;
+  }
+  
+  .brand-logo {
+    font-size: 2.5rem;
+  }
+  
+  .brand-tagline {
+    font-size: 1.25rem;
+  }
+  
+  .auth-card {
+    padding: 20px;
+  }
+  
+  .footer {
+    padding: 16px;
+  }
+  
+  .language-links,
+  .footer-links {
+    gap: 6px 12px;
+  }
+}
+
+/* Reduce motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  :root {
+    --border: #000000;
+    --shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+  }
+  
+  .form-input:focus {
+    box-shadow: 0 0 0 3px rgba(24, 119, 242, 0.5);
+  }
+}
+
+/* Focus visible for better keyboard navigation */
+@supports selector(:focus-visible) {
+  .btn:focus:not(:focus-visible) {
+    outline: none;
+  }
+  
+  .form-input:focus:not(:focus-visible) {
+    box-shadow: none;
+    border-color: var(--border);
+  }
+}
